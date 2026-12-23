@@ -20,7 +20,7 @@ cell tumor (EGCT) non-enhanced CT scans with expert tumor masks) to:
    low-confidence review workflow that restores accuracy at 17% review rate.
 
 **Final model:** probability-averaged ensemble of five 2D ResNet18 networks and a
-radiomics SVM → **ACC 0.902 / AUC 0.962** (test n=193), vs the official baseline
+radiomics SVM → **ACC 0.902 / AUC 0.962** (test n=193), vs the published baseline
 0.726/0.885.
 
 ## Data

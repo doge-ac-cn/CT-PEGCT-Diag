@@ -3,7 +3,7 @@
 - Fig 3: clean 概率 (clean_ensemble) + balanced SVM (calibration 管线重算, 固定超参无泄漏)
   曲线: ensemble (0.902/0.962), radiomics SVM (0.886/0.950),
         balanced full-feature SVM (0.881/0.952), 2D R18 5-seed (0.865/0.923),
-        official baseline (0.726/0.885, 标量用星号)
+        published baseline (0.726/0.885, 标量用星号)
 - Fig 4: clean ensemble 混淆矩阵 (n=193)
 输出: experiments/clean_ensemble/figures/fig3_roc_clean.png, fig4_cm_clean.png
 """
@@ -98,10 +98,10 @@ for name, p, c in methods:
     auc = roc_auc_score(y, p, multi_class='ovr')
     plt.plot(fpr_u, tpr_interp, lw=2.2, color=c, label=f'{name} (AUC={auc:.3f})')
 plt.plot([0, 1], [0, 1], 'k--', lw=1, alpha=0.5)
-# Official baseline: 原论文仅报告标量 AUC, 未发表逐点 ROC 曲线.
+# Published baseline: 原论文仅报告标量 AUC, 未发表逐点 ROC 曲线.
 # 只保留星号标记, 不在图内写字; AUC 与其他模型一起在右下角图例中报告.
 plt.scatter([0.13], [0.155], marker='*', s=260, color='#7f7f7f', zorder=5,
-            label='Official baseline (AUC=0.885)')
+            label='Published baseline (AUC=0.885)')
 plt.xlabel('False positive rate'); plt.ylabel('True positive rate')
 plt.title('Macro-averaged one-vs-rest ROC (held-out test set, n=193)')
 plt.legend(loc='lower right', fontsize=9)

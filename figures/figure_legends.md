@@ -4,10 +4,10 @@
 (A) Composition of the CT-PEGCT-Diag cohort (n=642; MT 415, IT 106, MGCT 121) with stacked bars showing anatomical location distribution. (B) Representative axial CT slices (window 35/350 HU) with tumor contours for each subtype at low/mid/high solid fraction (SF). (C) Box plots of solid fraction (fraction of voxels >20 HU within the tumor mask) by subtype, with individual patient values overlaid. Pairwise Mann-Whitney U tests: all p<1e-11.
 
 ## Figure 2. Density continuum and information-theoretic characterization.
-(A) Kernel density estimates of solid fraction by subtype. (B) Single-variable ROC of solid fraction: overall ovr AUC 0.951; IT 1-vs-rest AUC 0.57–0.61 (MT 0.876, MGCT 0.967). (C) Classification error of the optimal 1D threshold classifier by subtype (IT recall 0.062). SF, solid fraction; ovr, one-vs-rest.
+(A) Kernel density estimates of solid fraction by subtype. (B) Single-variable ROC of solid fraction: MT-versus-MGCT AUC 0.951 (black curve); IT 1-vs-rest AUC 0.57–0.61 (MT 0.876, MGCT 0.967). (C) Classification error of the optimal 1D threshold classifier by subtype (IT recall 0.062). SF, solid fraction; ovr, one-vs-rest.
 
 ## Figure 3. Model performance comparison.
-ROC curves (one-vs-rest) on the held-out test set (n=193) for the radiomics×DL ensemble (ACC 0.902/AUC 0.962), radiomics SVM (0.886/0.950), full-feature balanced SVM (0.881/0.952), 2D ResNet18 (five-network mean, 0.865±0.015/0.923±0.010), and official baseline (0.726/0.885).
+ROC curves (one-vs-rest) on the held-out test set (n=193) for the radiomics×DL ensemble (ACC 0.902/AUC 0.962), radiomics SVM (0.886/0.950), full-feature balanced SVM (0.881/0.952), 2D ResNet18 (five-network mean, 0.865±0.015/0.923±0.010), and published baseline (0.726/0.885).
 
 ## Figure 4. Confusion matrices of the final ensemble.
 Rows: true subtype; columns: predicted subtype. MT 121/125 (recall 0.968), IT 18/32 (0.562), MGCT 35/36 (0.972). Errors concentrate at IT boundaries (9 IT→MT, 5 IT→MGCT, 4 MT→IT, 1 MGCT→MT).
@@ -25,16 +25,16 @@ Rows: true subtype; columns: predicted subtype. MT 121/125 (recall 0.968), IT 18
 Subtype counts, sex distribution, age, anatomical location, scanner, and imaging parameters of the CT-PEGCT-Diag cohort (n=642; 641 analyzable after excluding MT_411 with a corrupted mask).
 
 ## Table 2. Classification performance comparison (test set, n=193).
-ACC, AUC (ovr), per-class recall, and calibration (ECE) for all models under the unified pipeline. Official baseline from the dataset paper. McNemar: ensemble vs SVM p=0.63 (n.s.); ensemble vs five-network DL average p=0.22 (n.s.).
+ACC, AUC (ovr), per-class recall, and calibration (ECE) for all models under the unified pipeline. Published baseline from the dataset paper. McNemar: ensemble vs SVM p=0.63 (n.s.); ensemble vs five-network DL average p=0.22 (n.s.).
 
 | Method | ACC | AUC (ovr) | IT recall | ECE |
 |---|---|---|---|---|
 | Radiomics×DL ensemble (final) | 0.902 | 0.962 | 0.562 | 0.055 |
-| Radiomics SVM (official replication) | 0.886 | 0.950 | 0.594 | 0.062 |
+| Radiomics SVM (published-baseline replication) | 0.886 | 0.950 | 0.594 | 0.062 |
 | Full-feature balanced SVM | 0.881 | 0.952 | 0.625 | — |
 | 2D ResNet18 (five-network mean) | 0.865 ± 0.015 | 0.923 ± 0.010 | — | — |
 | Location-adaptive ensemble (2.5D mediastinum) | 0.902 | 0.961 | 0.562 | — |
-| Official baseline | 0.726 | 0.885 | — | — |
+| Published baseline | 0.726 | 0.885 | — | — |
 
 ## Table 3. Subgroup performance of the final model.
 ACC by location (sacrococcygeal 0.970 [32/33], ovary 0.947 [54/57], testis 0.907 [39/43], retroperitoneum 0.829 [34/41], mediastinum 0.812 [13/16]), sex (F 0.928, M 0.853), and age (≤5y 0.882, 6–12y 0.926, >12y 1.000); mediastinal-IT recall highlighted (0.5, 3/6). Error types: 9/19 IT→MT, 5 IT→MGCT, 4 MT→IT, 1 MGCT→MT.

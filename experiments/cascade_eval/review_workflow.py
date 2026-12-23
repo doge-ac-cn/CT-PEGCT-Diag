@@ -24,7 +24,10 @@ def main():
     ap.add_argument('--n', type=int, default=113)
     args = ap.parse_args()
     N = args.n
-    z = np.load(f'{OUT}/../bootstrap/cascade_prob_{N}.npz')
+    prob_file = f'{OUT}/../bootstrap/cascade_prob_{N}.npz'
+    if not os.path.isfile(prob_file):  # fresh clone: use committed results
+        prob_file = f'{BASE}/results/cascade/cascade_prob_{N}.npz'
+    z = np.load(prob_file)
     y_te, pred_gt, pred_pr = z['y_te'], z['pred_gt'], z['pred_pr']
     prob_gt, prob_pr = z['prob_gt'], z['prob_pr']
     n = len(y_te)
@@ -75,7 +78,7 @@ def main():
     ax2 = ax1.twinx()
     ax2.plot(taus, [r['review_rate']*100 for r in rows], 's--', color='gray', alpha=0.7, label='Review rate')
     ax2.set_ylabel('Review rate (%)'); ax2.set_ylim(0, 110)
-    ax1.set_title(f'Low-confidence review workflow (113-case fair cascade)')
+    ax1.set_title(f'Low-confidence review workflow (113-case paired-comparison subset)')
     fig.tight_layout()
     fig.savefig(f'{OUT}/figs/figD_review_workflow_{N}.png', dpi=150)
     plt.close(fig)

@@ -73,7 +73,7 @@ for i, name in enumerate(names):
     ax.plot(fpr2, tpr2, '--', color=colors[i], lw=1.5, alpha=0.7, label=f'CNN (AUC={a2:.3f})')
     # 官方
     official = {'MT': 0.843, 'IT': 0.797, 'MGCT': 0.869}[name]
-    ax.plot([0,1], [0,1], 'k:', lw=1, label=f'Official SVM (AUC={official:.3f})')
+    ax.plot([0,1], [0,1], 'k:', lw=1, label=f'Published SVM (AUC={official:.3f})')
     ax.set_xlabel('False Positive Rate'); ax.set_ylabel('True Positive Rate')
     ax.set_title(f'{name} ROC')
     ax.legend(fontsize=8); ax.grid(alpha=0.3)
